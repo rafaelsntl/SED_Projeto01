@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="carregador_Version2">
+<EventDeclList>
+<EventDecl Kind="UNCONTROLLABLE" Name="chega_carro"/>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="carga_ok_A"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="carga_ok_B"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="falha_A"/>
+<EventDecl Kind="CONTROLLABLE" Name="Reparo_A"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="falha_B"/>
+<EventDecl Kind="CONTROLLABLE" Name="Reparo_B"/>
+<EventDecl Kind="CONTROLLABLE" Name="inicia_rapido_A"/>
+<EventDecl Kind="CONTROLLABLE" Name="inicia_rapido_B"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="termina_A"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="termina_B"/>
+<EventDecl Kind="CONTROLLABLE" Name="liberar_A"/>
+<EventDecl Kind="CONTROLLABLE" Name="liberar_B"/>
+<EventDecl Kind="CONTROLLABLE" Name="inicia_lento_A"/>
+<EventDecl Kind="CONTROLLABLE" Name="inicia_lento_B"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="PLANT" Name="fila">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="empty">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="304" Y="368"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="-11" Y="-36"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="um_carro">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="624" Y="368"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-23" Y="16"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="dois_carros">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="880" Y="368"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-11" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="empty" Target="um_carro">
+<LabelBlock>
+<SimpleIdentifier Name="chega_carro"/>
+<LabelGeometry Anchor="NW">
+<Point X="-33" Y="-21"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="464" Y="263"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="um_carro" Target="dois_carros">
+<LabelBlock>
+<SimpleIdentifier Name="chega_carro"/>
+<LabelGeometry Anchor="NW">
+<Point X="-38" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="752" Y="274"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="dois_carros" Target="um_carro">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-39" Y="11"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="752" Y="317"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="dois_carros" Target="um_carro">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-39" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="756" Y="459"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="dois_carros" Target="um_carro">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-37" Y="3"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="752" Y="371"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="dois_carros" Target="um_carro">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="3"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="755" Y="410"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="um_carro" Target="empty">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-35" Y="7"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="464" Y="451"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="um_carro" Target="empty">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-44" Y="5"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="464" Y="366"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="um_carro" Target="empty">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="2"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="462" Y="403"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="um_carro" Target="empty">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="5"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="462" Y="315"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="Spec_Potencia">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="Potencia_OK">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="-208" Y="128"/>
+</PointGeometry>
+<InitialArrowGeometry>
+<Point X="-47" Y="-41"/>
+</InitialArrowGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-28" Y="81"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="A_Maximo">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="-1008" Y="128"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="8" Y="16"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="B_Maximo">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="368" Y="128"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="58" Y="-2"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="Potencia_OK" Target="A_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-65" Y="2"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-608" Y="188"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="B_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_B"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="86" Y="60"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-57" Y="-34"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-127" Y="57"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="termina_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-32" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-137" Y="231"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="termina_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-53" Y="-2"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-325" Y="220"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-80" Y="-21"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-284" Y="58"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A_Maximo" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="termina_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-57" Y="-21"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-607" Y="64"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A_Maximo" Target="A_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="termina_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-8" Y="-1"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-1059" Y="102"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A_Maximo" Target="A_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="liberar_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-15" Y="-34"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-1037" Y="192"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B_Maximo" Target="B_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="termina_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-48" Y="-30"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="B_Maximo" Target="B_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="liberar_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="9"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="410" Y="170"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B_Maximo" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="termina_B"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="80" Y="170"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="liberar_A"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-54" Y="140"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="liberar_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-31" Y="2"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-206" Y="251"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="falha_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-49" Y="-10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-346" Y="130"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="falha_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-26" Y="-21"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-211" Y="16"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="Reparo_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="-33"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-94" Y="88"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="Potencia_OK" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="Reparo_B"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-104" Y="214"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A_Maximo" Target="A_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="falha_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-48" Y="-30"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-950" Y="74"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A_Maximo" Target="A_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="Reparo_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-39" Y="14"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-943" Y="170"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A_Maximo" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="falha_A"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-626" Y="99"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B_Maximo" Target="Potencia_OK">
+<LabelBlock>
+<SimpleIdentifier Name="falha_B"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="80" Y="108"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B_Maximo" Target="B_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="Reparo_A"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="326" Y="170"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B_Maximo" Target="B_Maximo">
+<LabelBlock>
+<SimpleIdentifier Name="falha_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-33" Y="-26"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="326" Y="86"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="vaga_A">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="livre">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="-256" Y="528"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-31" Y="-8"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="concluido">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="80" Y="528"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="em_falha">
+<PointGeometry>
+<Point X="-240" Y="704"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-9" Y="7"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="c_rapida">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="-96" Y="512"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="c_lenta">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="-96" Y="560"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="livre" Target="em_falha">
+<LabelBlock>
+<SimpleIdentifier Name="falha_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-51" Y="-4"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-312" Y="605"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="em_falha" Target="livre">
+<LabelBlock>
+<SimpleIdentifier Name="Reparo_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-47" Y="4"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-252" Y="613"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="livre" Target="c_rapida">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-36" Y="-26"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="livre" Target="c_lenta">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-61" Y="5"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="concluido" Target="livre">
+<LabelBlock>
+<SimpleIdentifier Name="liberar_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-28" Y="8"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-105" Y="430"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="c_rapida" Target="em_falha">
+<LabelBlock>
+<SimpleIdentifier Name="falha_A"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-178" Y="608"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="c_lenta" Target="em_falha">
+<LabelBlock>
+<SimpleIdentifier Name="falha_A"/>
+</LabelBlock>
+<SplineGeometry>
+<Point X="-139" Y="675"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="c_rapida" Target="concluido">
+<LabelBlock>
+<SimpleIdentifier Name="termina_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-34" Y="-25"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="c_lenta" Target="concluido">
+<LabelBlock>
+<SimpleIdentifier Name="termina_A"/>
+<LabelGeometry Anchor="NW">
+<Point X="-16" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="vaga_B">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="livre">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="256" Y="224"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-29" Y="-3"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="concluido">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="512" Y="224"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="-21" Y="9"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="em_falha">
+<PointGeometry>
+<Point X="256" Y="400"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="c_rapida">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="384" Y="224"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="c_lenta">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="384" Y="272"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="0" Y="10"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="livre" Target="em_falha">
+<LabelBlock>
+<SimpleIdentifier Name="falha_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-45" Y="0"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="191" Y="303"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="em_falha" Target="livre">
+<LabelBlock>
+<SimpleIdentifier Name="Reparo_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-47" Y="2"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="livre" Target="c_rapida">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_rapido_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-46" Y="-25"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="livre" Target="c_lenta">
+<LabelBlock>
+<SimpleIdentifier Name="inicia_lento_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-55" Y="4"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="c_rapida" Target="em_falha">
+<LabelBlock>
+<SimpleIdentifier Name="falha_B"/>
+</LabelBlock>
+</Edge>
+<Edge Source="c_lenta" Target="em_falha">
+<LabelBlock>
+<SimpleIdentifier Name="falha_B"/>
+</LabelBlock>
+</Edge>
+<Edge Source="c_rapida" Target="concluido">
+<LabelBlock>
+<SimpleIdentifier Name="termina_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-31" Y="-18"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="c_lenta" Target="concluido">
+<LabelBlock>
+<SimpleIdentifier Name="termina_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-16" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+</Edge>
+<Edge Source="concluido" Target="livre">
+<LabelBlock>
+<SimpleIdentifier Name="liberar_B"/>
+<LabelGeometry Anchor="NW">
+<Point X="-18" Y="10"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="386" Y="130"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>
